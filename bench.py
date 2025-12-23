@@ -34,29 +34,24 @@ def generate_graph_with_selection():
     nodes = list(range(num_nodes))
     G.add_nodes_from(nodes)
 
-    # --- 1. Edge Generation (Derangement) ---
     targets = list(nodes)
     while True:
         random.shuffle(targets)
         if not any(n == t for n, t in zip(nodes, targets)):
             break
     
-    # Create edge list
     all_edges = [(n, t) for n, t in zip(nodes, targets)]
     G.add_edges_from(all_edges)
 
-    # --- 2. SELECTION LOGIC ---
     # Random variable q chosen from 0 to 19
     q = random.choice(nodes)
     
     # Find the node q points to (TARGET_VALUE)
-    # Since it's a derangement, there is exactly one target for q
     TARGET_VALUE = [t for s, t in all_edges if s == q][0]
 
     print(f"Selected Node (q): {q}")
     print(f"Target Node (TARGET_VALUE): {TARGET_VALUE}")
 
-    # --- 3. Configuration ---
     LARGER_NODE_SIZE = 2500  
     FONT_SIZE = 16
     ARROW_SIZE = 40       
@@ -64,13 +59,9 @@ def generate_graph_with_selection():
     
     plt.figure(figsize=(12, 12))
 
-    # --- 4. Custom Layout ---
     pos = nx.random_layout(G)
     pos = prevent_overlap(pos, min_dist=0.18)
 
-    # --- 5. Drawing ---
-    
-    # A. Draw ALL nodes first (default style)
     nx.draw_networkx_nodes(
         G, pos,
         node_color='white',
@@ -79,7 +70,7 @@ def generate_graph_with_selection():
         linewidths=3.0 
     )
     
-    # B. Draw the SELECTED node (q) - CHANGED TO MATCH DEFAULT
+    # Draw the SELECTED node (q) - CHANGED TO MATCH DEFAULT
     nx.draw_networkx_nodes(
         G, pos,
         nodelist=[q],
@@ -89,7 +80,7 @@ def generate_graph_with_selection():
         linewidths=3.0
     )
 
-    # C. Draw Labels
+    # Draw Labels
     nx.draw_networkx_labels(
         G, pos,
         font_color='#5A6978',
@@ -98,7 +89,7 @@ def generate_graph_with_selection():
         font_family='sans-serif'
     )
 
-    # D. Draw ALL edges (default style)
+    # Draw ALL edges (default style)
     # We filter out the selected edge to draw it separately later so it's on top
     regular_edges = [e for e in all_edges if e[0] != q]
     nx.draw_networkx_edges(
@@ -112,7 +103,7 @@ def generate_graph_with_selection():
         node_size=LARGER_NODE_SIZE
     )
 
-    # E. Draw the SELECTED arrow (q -> TARGET_VALUE) - CHANGED TO MATCH DEFAULT
+    # Draw the SELECTED arrow (q -> TARGET_VALUE) - CHANGED TO MATCH DEFAULT
     nx.draw_networkx_edges(
         G, pos,
         edgelist=[(q, TARGET_VALUE)],
@@ -124,9 +115,9 @@ def generate_graph_with_selection():
         node_size=LARGER_NODE_SIZE
     )
 
-    plt.title(f"Selected q={q}, pointing to TARGET_VALUE={TARGET_VALUE}", color='#5A6978', fontsize=15)
     plt.axis('off')
     plt.tight_layout()
+
     plt.show()
 
 if __name__ == "__main__":
