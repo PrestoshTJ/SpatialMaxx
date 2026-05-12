@@ -1,0 +1,28 @@
+[project]
+name = "spatialmaxx"
+version = "0.1.0"
+description = "Procedural visual directed-graph reasoning environment for RLVR."
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "datasets>=2.19.0",
+    "matplotlib>=3.8.0",
+    "networkx>=3.2.0",
+    "numpy>=1.26.0",
+    "verifiers>=0.1.8",
+]
+tags = ["vision", "spatial-reasoning", "single-turn", "rlvr", "procedural"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+include = [
+    "spatialmaxx.py",
+    "pyproject.toml",
+    "README.md",
+]
+
+[tool.verifiers.eval]
+num_examples = 20
+rollouts_per_example = 4
